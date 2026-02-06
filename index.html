@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi primera web</title>
+
+  <style>
+    body {
+      background: black;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    button {
+      background: cyan;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #amor {
+      display: none;
+      margin-top: 20px;
+    }
+
+    #amor p {
+      color: pink;
+      font-size: 22px;
+    }
+  <style>
+  body {
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 60px;
+  }
+
+  button {
+    background: cyan;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  #amor {
+    display: none;
+    margin-top: 20px;
+    animation: aparecer 1s ease;
+  }
+
+  #amor p {
+    color: pink;
+    font-size: 24px;
+    animation: aparecer 1s ease;
+  }
+
+  #amor img {
+    margin-top: 10px;
+    border-radius: 20px;
+    animation: latido 1.5s infinite;
+  }
+
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+</style>
+
+</head>
+
+<body>
+
+  <h1>Hola 👋</h1>
+  <p>¡soy la cabra</p>
+
+  <button onclick="mostrarAmor()">Haz clic</button>
+
+  <div id="amor">
+    <p>Te amo amocito 💖</p>
+    <img src="amor.png" width="250">
+  </div>
+
+  <script>
+    function mostrarAmor() {
+      document.getElementById("amor").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
