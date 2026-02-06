@@ -1,109 +1,169 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Mi primera web</title>
+<meta charset="UTF-8">
+<title>TEAMO</title>
 
-  <style>
-    body {
-      background: black;
-      color: white;
-      font-family: Arial;
-      text-align: center;
-      padding-top: 60px;
-    }
+<style>
+/* ====== BASE ====== */
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #000000, #1a1a1a);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
-    button {
-      background: cyan;
-      border: none;
-      padding: 12px 25px;
-      font-size: 16px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
+.container {
+  max-width: 360px;
+  padding: 20px;
+}
 
-    #amor {
-      display: none;
-      margin-top: 20px;
-    }
+/* ====== TEXTO ====== */
+h1 {
+  font-size: 42px;
+  margin-bottom: 10px;
+}
 
-    #amor p {
-      color: pink;
-      font-size: 22px;
-    }
-  <style>
-  body {
-    background: black;
-    color: white;
-    font-family: Arial;
-    text-align: center;
-    padding-top: 60px;
+p {
+  font-size: 18px;
+}
+
+/* ====== BOTONES ====== */
+button {
+  background: #00ffff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* ====== CONTENIDO OCULTO ====== */
+#amor {
+  display: none;
+  margin-top: 30px;
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-top: 15px;
+}
+
+/* ====== CORAZONES ====== */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  font-size: 22px;
+  animation: subir 6s ease-in forwards;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@keyframes subir {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
   }
-
-  button {
-    background: cyan;
-    border: none;
-    padding: 12px 25px;
-    font-size: 16px;
-    border-radius: 10px;
-    cursor: pointer;
+  100% {
+    transform: translateY(-110vh) scale(1.3);
+    opacity: 0;
   }
-
-  #amor {
-    display: none;
-    margin-top: 20px;
-    animation: aparecer 1s ease;
-  }
-
-  #amor p {
-    color: pink;
-    font-size: 24px;
-    animation: aparecer 1s ease;
-  }
-
-  #amor img {
-    margin-top: 10px;
-    border-radius: 20px;
-    animation: latido 1.5s infinite;
-  }
-
-  @keyframes aparecer {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes latido {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.1); }
-    100% { transform: scale(1); }
-  }
+}
 </style>
-
 </head>
 
 <body>
 
-  <h1>Hola 👋</h1>
-  <p>¡soy la cabra</p>
+<div class="container">
+  <h1>Hola amor 💖</h1>
 
-  <button onclick="mostrarAmor()">Haz clic</button>
+  <p id="texto"></p>
+
+  <button id="btnHola" onclick="activar()">no te asustes</button>
 
   <div id="amor">
-    <p>Te amo amocito 💖</p>
-    <img src="amor.png" width="250">
-  </div>
+    <p><strong>Te amo muchisisisisiisisimo amocito ❤️</strong></p>
 
-  <script>
-    function mostrarAmor() {
-      document.getElementById("amor").style.display = "block";
-    }
-  </script>
+    <p id="contador"></p>
+
+    <img src="amor.png">
+
+    <br><br>
+
+    <!-- 👇 BOTÓN FINAL CAMBIADO -->
+    <button onclick="final()">vamos a tener muchos hijos, plata y...</button>
+  </div>
+</div>
+
+<audio id="musica" src="Sem Coração.mp3"></audio>
+
+<script>
+/* ===== TEXTO LETRA POR LETRA ===== */
+const mensaje = "sos lo más hermoso que hay en la vida, mi corashon ❤️❤️❤️";
+let i = 0;
+
+function escribir() {
+  if (i < mensaje.length) {
+    document.getElementById("texto").innerHTML += mensaje.charAt(i);
+    i++;
+    setTimeout(escribir, 80);
+  }
+}
+escribir();
+
+/* ===== ACTIVAR ===== */
+function activar() {
+  document.getElementById("amor").style.display = "block";
+  document.getElementById("btnHola").style.display = "none";
+  document.getElementById("musica").play();
+
+  if (navigator.vibrate) {
+    navigator.vibrate([200, 100, 200]);
+  }
+
+  setInterval(crearCorazon, 300);
+}
+
+/* ===== CORAZONES ===== */
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💖","💘","💕","💞"][Math.floor(Math.random()*5)];
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+/* ===== FINAL ===== */
+function final() {
+  for (let i = 0; i < 50; i++) crearCorazon();
+  alert("💖💖💖💖 vamos a estar juntitos hoy, mañana y siempre mi tounta, te amo emosha 💖💖💖💖");
+}
+
+/* ===== CONTADOR ===== */
+const fechaInicio = new Date("2025-10-23");
+const hoy = new Date();
+const dias = Math.floor((hoy - fechaInicio) / (1000 * 60 * 60 * 24));
+
+document.getElementById("contador").innerHTML =
+  "Llevamos juntos " + dias + " días 💕";
+</script>
 
 </body>
 </html>
+
